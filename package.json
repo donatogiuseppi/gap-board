@@ -1,0 +1,1 @@
+{ "name": "gap-board", "private": true, "type": "module", "scripts": { "test": "node --test", "update": "node scripts/update.js", "sample": "node scripts/sample.js" } }
