@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gap Board</title>
-<meta name="claude:search" content="A board comparing Polymarket prices with fair sportsbook odds for NFL and NBA games. Each row shows how far apart the two are, what is left after the fee, and a confidence rating out of five stars. People filter by sport, open a game to see the math, and set a bet size. Sky blue band on top, orange bars for gaps. Also called an odds comparison tool or value bet finder.">
+<meta name="claude:search" content="A board comparing Polymarket prices with fair sportsbook odds for NFL and NBA games. Each row shows how far apart the two are, what is left after the fee, and a confidence rating out of five stars. People filter by sport and open a game to see the math. Sky blue band on top, orange bars for gaps. Also called an odds comparison tool or value bet finder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -50,9 +50,6 @@ fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin
 fieldset span{display:block;padding:10px 14px;border-radius:6px;font-size:15px;font-weight:500}
 fieldset input:checked+span{background:var(--ink);color:var(--bg)}
 fieldset input:focus-visible+span{outline:3px solid var(--gap);outline-offset:2px}
-.stake{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);margin-left:auto}
-.stake input{width:92px;height:44px;font:600 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--soft);border-radius:6px;padding:0 10px}
-@media(max-width:760px){.stake{margin-left:0}}
 .row,.key{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.7fr) 88px 80px 124px 128px;gap:18px;align-items:center}
 .key{font-size:13px;color:var(--soft);padding-bottom:8px;border-bottom:2px solid var(--ink)}
 .key .axis{display:flex;justify-content:space-between}
@@ -104,7 +101,6 @@ header .stars .on{fill:var(--ink);stroke:var(--ink)}header .stars path{stroke:va
     <fieldset id="show"><legend>Show</legend>
       <label><input type="radio" name="show" value="all" checked><span>All games</span></label>
       <label><input type="radio" name="show" value="good"><span>Worth a look</span></label></fieldset>
-    <label class="stake" for="stake">Bet size $<input id="stake" type="number" inputmode="decimal" min="1" max="100000" value="100"></label>
   </div>
   <div class="key" aria-hidden="true"><span>Team to win</span><span class="axis"><span>Costs more than Vegas</span><span>Costs less than Vegas</span></span><span>Polymarket</span><span>Fair Vegas</span><span>Return after fee</span><span>Confidence</span></div>
   <div id="board"></div>
@@ -162,17 +158,16 @@ const SAY = {
 let board = null, live = {}, liveAt = null;
 const open = new Set();
 const pick = (n) => document.querySelector(`input[name=${n}]:checked`).value;
-const stake = () => Math.min(1e5, Math.max(1, Number($('#stake').value) || 100));
+const STAKE = 100; // dollars, for the example profit
 
 try { const s = JSON.parse(localStorage.getItem('gap-board') || '{}');
-  for (const n of ['sport', 'show']) { const e = [...document.getElementsByName(n)].find((x) => x.value === s[n]); if (e) e.checked = true; }
-  if (s.stake) $('#stake').value = s.stake; } catch {}
+  for (const n of ['sport', 'show']) { const e = [...document.getElementsByName(n)].find((x) => x.value === s[n]); if (e) e.checked = true; } } catch {}
 
 const steps = (b) => `
   <div><dt>Fair Vegas price</dt><dd>${cents(b.fair)}</dd></div>
   <div><dt>Polymarket price</dt><dd>${cents(b.ask)}</dd></div>
   <div><dt>Polymarket fee</dt><dd>${cents(b.fee)}</dd></div>
-  <div class="total"><dt>Average profit on ${cash(stake()).replace('.00', '')}</dt><dd>${cash(stake() * b.ret)}</dd></div>`;
+  <div class="total"><dt>Average profit on $${STAKE}</dt><dd>${cash(STAKE * b.ret)}</dd></div>`;
 
 const STAR = 'M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z';
 const star = (on, i = 0) => `<path class="${on ? 'on' : ''}" d="${STAR}" transform="translate(${i * 24})"/>`;
@@ -249,7 +244,7 @@ async function refresh() {
 
 $('#board').addEventListener('toggle', (e) => { const id = e.target.dataset?.id; if (id) e.target.open ? open.add(id) : open.delete(id); }, true);
 $('.tools').addEventListener('input', () => {
-  try { localStorage.setItem('gap-board', JSON.stringify({ sport: pick('sport'), show: pick('show'), stake: $('#stake').value })); } catch {}
+  try { localStorage.setItem('gap-board', JSON.stringify({ sport: pick('sport'), show: pick('show') })); } catch {}
   draw();
 });
 
