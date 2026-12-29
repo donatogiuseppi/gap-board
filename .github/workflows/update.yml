@@ -1,0 +1,42 @@
+name: Update the board
+on:
+  schedule:
+    # Times are UTC. In winter these are 9:07 and 11:07 am, 12:07, 3:07, 5:07, 6:07 and 8:07 pm Eastern.
+    # Each run uses 2 of the 500 free monthly credits: 7 runs a day is about 434 a month.
+    - cron: '7 1,14,16,17,20,22,23 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: { group: board }
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test
+      # Editing a file republishes the page without spending odds credits.
+      - name: Get new odds
+        if: github.event_name != 'push'
+        env: { ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}' }
+        run: node scripts/update.js
+      - name: Save the new board
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Update odds" && git pull --rebase && git push)
+      - name: Collect the page
+        run: mkdir site && cp -r index.html js data site/
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
