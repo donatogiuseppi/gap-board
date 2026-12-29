@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gap Board</title>
+<meta name="claude:search" content="A ranked board comparing Polymarket prices with fair sportsbook odds for NFL and NBA games. Each row shows how far apart the two are, what is left after the fee, and a confidence rating out of five stars. People filter by sport, open a game to see the math, and set a bet size. Sky blue band on top, orange bars for gaps. Also called an odds comparison tool or value bet finder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eef5fb);--soft:light-dark(#50627a,#a3b6ca);--line:light-dark(#d5e0ea,#24374e);--band:light-dark(#4fb3e8,#12395a);--gap:#ff7a1a;--gapink:light-dark(#a84300,#ff9a4d);--fee:light-dark(#ffc79c,#7d4a22);--over:light-dark(#b4c4d4,#40566f);--open:light-dark(#f1f7fc,#10213a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:auto;padding-inline:20px}
+h1,h2,.big{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:26px}p{margin:0;max-width:68ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--gap);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band)}
+header .wrap{padding-block:22px 34px}
+.top{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:baseline;margin-bottom:34px}
+.top h1{font-size:22px}
+.top p{font-size:14px}
+.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.lead .big{font-size:clamp(30px,4.6vw,50px)}
+.steps{margin:0;display:grid;gap:9px;font-size:15px}
+.steps div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.steps dt,.steps dd{margin:0}.steps dd{font-weight:600;white-space:nowrap}
+.steps .total{font-size:18px;padding-top:10px;border-top:2px solid currentColor;font-weight:600}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.top{margin-bottom:24px}}
+</style>
+<header><div class="wrap">
+  <div class="top"><h1>Gap Board</h1><p id="fresh" role="status">Loading odds</p></div>
+  <div class="lead"><p class="big" id="headline">Where Polymarket and Vegas disagree</p><dl class="steps num" id="steps"></dl></div>
+</div></header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;padding-block:26px 18px}
+fieldset{border:0;margin:0;padding:0;display:flex;gap:4px}
+legend{float:left;margin-right:10px;padding:10px 0;color:var(--soft);font-size:15px}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:block;padding:10px 14px;border-radius:6px;font-size:15px;font-weight:500}
+fieldset input:checked+span{background:var(--ink);color:var(--bg)}
+fieldset input:focus-visible+span{outline:3px solid var(--gap);outline-offset:2px}
+.stake{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--soft);margin-left:auto}
+.stake input{width:92px;height:44px;font:600 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--soft);border-radius:6px;padding:0 10px}
+@media(max-width:760px){.stake{margin-left:0}}
+.row,.key{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.7fr) 88px 80px 124px 128px;gap:18px;align-items:center}
+.key{font-size:13px;color:var(--soft);padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.key .axis{display:flex;justify-content:space-between}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding-block:13px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--open)}
+.team{font-weight:600;font-size:17px;line-height:1.25}
+.vs{font-size:14px;color:var(--soft)}
+.rail{position:relative;height:30px}
+.rail::before{content:"";position:absolute;left:50%;top:-14px;bottom:-14px;width:2px;margin-left:-1px;background:var(--ink)}
+.rail i{position:absolute;top:4px;bottom:4px}
+.rail .net{background:var(--gap)}.rail .fee{background:var(--fee)}.rail .over{background:var(--over)}
+.quiet .net{background:var(--fee)}
+.price{font-size:17px;font-weight:600}
+.price small{display:none;font-weight:400;font-size:13px;color:var(--soft)}
+.say{font-size:15px;line-height:1.3}
+.say b{display:block;font-size:17px;font-weight:600}
+.good .say b{color:var(--gapink)}
+.quiet .say{color:var(--soft)}
+.stars{display:block;width:118px;height:22px}
+.stars path{fill:none;stroke:var(--soft);stroke-width:1.3;stroke-linejoin:round}.stars .on{fill:var(--gap);stroke:var(--gap)}
+header .stars .on{fill:var(--ink);stroke:var(--ink)}header .stars path{stroke:var(--ink)}
+.checks{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:7px}
+.checks li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:center}
+.checks .stars{width:18px;height:18px}.checks em{font-style:normal;font-weight:600}
+.more{padding:6px 0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 48px;font-size:15px}
+.more .steps{align-content:start}
+.more table{width:100%;border-collapse:collapse}
+.more th{font-weight:400;font-size:13px;color:var(--soft);text-align:right;padding:0 0 6px}
+.more td{text-align:right;padding:5px 0;border-top:1px solid var(--line)}
+.more th:first-child,.more td:first-child{text-align:left}
+.more .why{grid-column:1/-1}
+.empty{padding:36px 0;font-size:17px}
+@media(max-width:760px){
+.key{display:none}
+.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px}
+.row .who,.row .rail{grid-column:1/-1}
+.rail{height:22px}.rail::before{top:-3px;bottom:-3px}
+.price small{display:block}.row .stars{align-self:center;justify-self:start}
+.more{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+  <div class="tools">
+    <fieldset id="sport"><legend>Sport</legend>
+      <label><input type="radio" name="sport" value="all" checked><span>Both</span></label>
+      <label><input type="radio" name="sport" value="nfl"><span>NFL</span></label>
+      <label><input type="radio" name="sport" value="nba"><span>NBA</span></label></fieldset>
+    <fieldset id="show"><legend>Show</legend>
+      <label><input type="radio" name="show" value="all" checked><span>All games</span></label>
+      <label><input type="radio" name="show" value="good"><span>Worth a look</span></label></fieldset>
+    <label class="stake" for="stake">Bet size $<input id="stake" type="number" inputmode="decimal" min="1" max="100000" value="100"></label>
+  </div>
+  <div class="key" aria-hidden="true"><span>Team to win</span><span class="axis"><span>Costs more than Vegas</span><span>Costs less than Vegas</span></span><span>Polymarket</span><span>Fair Vegas</span><span>Return after fee</span><span>Confidence</span></div>
+  <div id="board"></div>
+</main>
+
+<style>
+.how{margin-top:56px;background:var(--open)}
+.how .wrap{padding-block:44px 52px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 44px;margin-top:20px}
+.cols h3{margin:0 0 6px;font:600 17px/1.3 Inter,sans-serif}
+.cols p{font-size:15px}.cols p+p{margin-top:10px}
+.small{margin-top:32px;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how"><div class="wrap">
+  <h2>How to read a gap</h2>
+  <div class="cols">
+    <div><h3>Fair Vegas price</h3><p>Sportsbook odds include a cut for the house. The board takes that cut out of each sportsbook's odds, then uses the middle number. A fair price of 58¢ means a 58% chance to win.</p><p>On each bar, light orange is the part lost to the fee. Bright orange is what is left.</p></div>
+    <div><h3>What gets ruled out</h3><p>A gap has to survive Polymarket's fee, have at least $250 for sale near that price, and have sportsbooks that agree with each other. Very large gaps are marked for checking, since they often mean injury news.</p></div>
+    <div><h3>What the stars mean</h3><p>A gap earns one star for passing every rule, then one each for a bigger return, beating every sportsbook, plenty for sale, and a game within 24 hours. Open any game to see which it earned.</p></div>
+    <div><h3>What it can't tell you</h3><p>Stars rate how solid a gap looks, not the chance of winning. Five stars can still lose. The board assumes Vegas is right, and Vegas can be wrong. A 5% return is an average over many bets. Any single bet can lose the full amount.</p></div>
+  </div>
+  <p class="small">A portfolio project about comparing prices across two markets. It places no bets and is not betting advice. Check the age and location rules where you live. If gambling stops being fun, call 1-800-GAMBLER in the US.</p>
+</div></section>
+
+<script type="module">
+import { RULES } from './js/math.js';
+import { bestSide } from './js/match.js';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const cents = (n) => (n == null ? 'None' : (n * 100).toFixed(1).replace('.0', '') + '¢');
+const pct = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n * 100).toFixed(1) + '%';
+const cash = (n) => (n < 0 ? '−' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const when = (t) => new Date(t).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const clock = (t) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+// Short label for the row, then the full reason shown when it's opened.
+const SAY = {
+  good: ['Worth a look', 'This gap passes every check on the board. Look for late injury news before trusting it.'],
+  none: ['No gap', 'Polymarket costs the same as the fair Vegas price or more.'],
+  fee: ['Fee eats it', "There is a gap, but Polymarket's fee is larger than the gap."],
+  small: ['Too small', `Less than ${RULES.minReturn * 100}% is left after the fee, which is within the normal error of these numbers.`],
+  thin: ['Little for sale', `Less than $${RULES.minDepth} is for sale near this price, so the price would jump if you tried to buy.`],
+  wide: ['Unsettled price', "Polymarket's buy and sell prices are far apart, so there is no clear market price yet."],
+  few: ['Few sportsbooks', `Fewer than ${RULES.minBooks} sportsbooks have odds, so the fair price is shaky.`],
+  split: ['Books disagree', 'The sportsbooks are far apart from each other, so the middle number is not reliable.'],
+  longshot: ['Long shot', 'Sportsbook odds are skewed for teams with a very small chance, so this gap may not exist.'],
+  check: ['Check the news', `A return above ${RULES.maxReturn * 100}% is rare. One side has likely reacted to news the other has not.`],
+  moved: ['Price moved', 'Polymarket has moved since the last Vegas update, so the two are no longer from the same time.'],
+  old: ['Odds are old', `The Vegas odds are more than ${RULES.maxAge} hours old, so wait for the next update.`],
+  noprice: ['No price', 'Nobody is selling this side on Polymarket right now.'],
+};
+
+let board = null, live = {}, liveAt = null;
+const open = new Set();
+const pick = (n) => document.querySelector(`input[name=${n}]:checked`).value;
+const stake = () => Math.min(1e5, Math.max(1, Number($('#stake').value) || 100));
+
+try { const s = JSON.parse(localStorage.getItem('gap-board') || '{}');
+  for (const n of ['sport', 'show']) { const e = [...document.getElementsByName(n)].find((x) => x.value === s[n]); if (e) e.checked = true; }
+  if (s.stake) $('#stake').value = s.stake; } catch {}
+
+const steps = (b) => `
+  <div><dt>Fair Vegas price</dt><dd>${cents(b.fair)}</dd></div>
+  <div><dt>Polymarket price</dt><dd>${cents(b.ask)}</dd></div>
+  <div><dt>Polymarket fee</dt><dd>${cents(b.fee)}</dd></div>
+  <div class="total"><dt>Average profit on ${cash(stake()).replace('.00', '')}</dt><dd>${cash(stake() * b.ret)}</dd></div>`;
+
+const STAR = 'M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z';
+const star = (on, i = 0) => `<path class="${on ? 'on' : ''}" d="${STAR}" transform="translate(${i * 24})"/>`;
+const stars = (n) => `<svg class="stars" viewBox="0 0 118 20" role="img" aria-label="${n} out of 5 stars">${[0, 1, 2, 3, 4].map((i) => star(i < n, i)).join('')}</svg>`;
+const checks = (b) => `<ul class="checks">${b.checks.map(([t, ok]) => `<li><svg class="stars" viewBox="0 0 20 20" aria-hidden="true">${star(ok)}</svg>${t}<em>${ok ? 'Yes' : 'No'}</em></li>`).join('')}</ul>`;
+
+// Every bar starts at the fair Vegas price. Right is cheaper, left is dearer.
+const SCALE = 8;
+function rail(b) {
+  if (b.gap == null) return '<div class="rail"></div>';
+  const w = (x) => Math.min(50, Math.abs(x) * 100 / SCALE * 50);
+  if (b.gap <= 0) return `<div class="rail"><i class="over" style="right:50%;width:${Math.max(.6, w(b.gap))}%"></i></div>`;
+  const all = w(b.gap), fee = Math.min(all, w(b.fee));
+  return `<div class="rail"><i class="fee" style="left:50%;width:${fee}%"></i><i class="net" style="left:${50 + fee}%;width:${all - fee}%"></i></div>`;
+}
+
+function row(g, b) {
+  const [label, why] = SAY[b.status], other = g.sides.find((s) => s.team !== b.team);
+  return `<details data-id="${esc(g.id)}" ${open.has(g.id) ? 'open' : ''}><summary class="row num ${b.status === 'good' ? 'good' : 'quiet'}">
+    <div class="who"><div class="team">${esc(b.team)}</div><div class="vs">vs. ${esc(other.team)}</div><div class="vs">${when(g.start)}</div></div>
+    ${rail(b)}
+    <div class="price"><small>Polymarket</small>${cents(b.ask)}</div><div class="price"><small>Fair Vegas</small>${cents(b.fair)}</div>
+    <div class="say"><b>${b.ret == null ? 'None' : pct(b.ret)}</b>${label}</div>${stars(b.stars)}</summary>
+    <div class="more num"><p class="why">${why}${b.depth != null ? ` About $${Math.round(b.depth).toLocaleString('en-US')} is for sale near this price.` : ''}${g.url ? ` <a href="${esc(g.url)}" target="_blank" rel="noopener">Open on Polymarket</a>` : ''}</p>
+      <div>${b.stars ? checks(b) : ''}<dl class="steps">${b.ret == null ? '' : steps(b)}</dl></div>
+      <table><thead><tr><th>Sportsbook</th><th>Odds</th><th>Fair price</th></tr></thead><tbody>
+      ${g.books.map((n, i) => `<tr><td>${esc(n)}</td><td>${b.odds[i] > 0 ? '+' : '−'}${Math.abs(b.odds[i])}</td><td>${cents(b.fairs[i])}</td></tr>`).join('')}</tbody></table>
+    </div></details>`;
+}
+
+function draw() {
+  if (!board) return;
+  const now = Date.now();
+  const saved = Date.parse(board.updated), at = board.sample ? saved : now;
+  const all = board.games.filter((g) => board.sample || Date.parse(g.start) > now)
+    .map((g) => ({ g, b: bestSide(g, live, saved, at) }))
+    .sort((x, y) => y.b.stars - x.b.stars || (y.b.ret ?? -9) - (x.b.ret ?? -9));
+  const list = all.filter(({ g, b }) => (pick('sport') === 'all' || g.sport === pick('sport')) && (pick('show') === 'all' || b.status === 'good'));
+
+  const top = list.find((x) => x.b.status === 'good');
+  $('#headline').textContent = top
+    ? `The ${top.b.short} cost ${cents(top.b.ask)} on Polymarket. Vegas odds say ${cents(top.b.fair)}.`
+    : 'No gap is worth a look right now.';
+  $('#steps').innerHTML = top ? `<div><dt>Confidence</dt><dd>${stars(top.b.stars)}</dd></div>` + steps(top.b) : '';
+
+  const age = (now - Date.parse(board.updated)) / 36e5;
+  $('#fresh').textContent = board.sample ? 'Sample data. Every price here is made up.'
+    : `Vegas odds from ${age > 20 ? when(board.updated) : clock(board.updated)}. Polymarket prices from ${clock(liveAt || board.updated)}.${age > RULES.maxAge ? ' These odds are old.' : ''}`;
+
+  $('#board').innerHTML = list.length ? list.map(({ g, b }) => row(g, b)).join('')
+    : `<p class="empty">${all.length ? 'No games fit these choices. Switch to all games to see the rest.' : 'No upcoming games on the board. It fills in at the next update.'}</p>`;
+}
+
+// Fresh Polymarket prices straight from the visitor's browser. If the request
+// is blocked, the page keeps the saved prices and shows their time.
+async function refresh() {
+  if (!board || board.sample || document.hidden) return;
+  const { readBook } = await import('./js/math.js');
+  const tokens = board.games.filter((g) => Date.parse(g.start) > Date.now()).flatMap((g) => g.sides.map((s) => s.token));
+  const next = {};
+  try {
+    for (let i = 0; i < tokens.length; i += 8)
+      await Promise.all(tokens.slice(i, i + 8).map(async (t) => {
+        const r = await fetch('https://clob.polymarket.com/book?token_id=' + encodeURIComponent(t), { signal: AbortSignal.timeout(10000) });
+        if (!r.ok) throw new Error(r.status);
+        next[t] = readBook(await r.json());
+      }));
+    live = next; liveAt = Date.now(); draw();
+  } catch { /* keep the last good prices */ }
+}
+
+$('#board').addEventListener('toggle', (e) => { const id = e.target.dataset?.id; if (id) e.target.open ? open.add(id) : open.delete(id); }, true);
+$('.tools').addEventListener('input', () => {
+  try { localStorage.setItem('gap-board', JSON.stringify({ sport: pick('sport'), show: pick('show'), stake: $('#stake').value })); } catch {}
+  draw();
+});
+
+try {
+  const r = await fetch('data/board.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error(r.status);
+  board = await r.json(); draw(); refresh(); setInterval(refresh, 60000);
+} catch {
+  $('#fresh').textContent = 'Odds did not load';
+  $('#board').innerHTML = '<p class="empty">The odds file did not load. Refresh the page. If you opened this file from your computer, view it through its website address.</p>';
+}
+</script>
+</body>
+</html>
