@@ -1,1 +1,34 @@
-[]
+[
+ {
+  "game": "0e023bf1f7ff2a61820cef4bd15c82ba",
+  "sport": "nba",
+  "start": "2026-12-30T01:10:00Z",
+  "team": "Milwaukee Bucks",
+  "opponent": "Oklahoma City Thunder",
+  "token": "559290980842404281940141383160683677634685357111476263853390886615719608320",
+  "feeRate": 0.05,
+  "flagged": "2026-12-29T20:48:50.328Z",
+  "price": 0.16,
+  "fair": 0.17385,
+  "stars": 4,
+  "return": 0.0428,
+  "lastFair": 0.17385,
+  "lastSeen": "2026-12-29T20:48:50.328Z"
+ },
+ {
+  "game": "c8bd3a929fd86a39fe412323fdc811af",
+  "sport": "nba",
+  "start": "2026-12-30T03:10:00Z",
+  "team": "Sacramento Kings",
+  "opponent": "Philadelphia 76ers",
+  "token": "540159210509090829517204440469318010608515408523840008522730372466460327937",
+  "feeRate": 0.05,
+  "flagged": "2026-12-29T20:48:50.328Z",
+  "price": 0.22,
+  "fair": 0.2342,
+  "stars": 3,
+  "return": 0.0246,
+  "lastFair": 0.2342,
+  "lastSeen": "2026-12-29T20:48:50.328Z"
+ }
+]
