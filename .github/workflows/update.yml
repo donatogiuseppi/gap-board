@@ -35,7 +35,7 @@ jobs:
           git add data
           git diff --cached --quiet || (git commit -m "Update odds" && git pull --rebase && git push)
       - name: Collect the page
-        run: mkdir site && cp -r index.html js data site/
+        run: mkdir site && cp -r index.html record.html js data site/
       - uses: actions/upload-pages-artifact@v4
         with: { path: site }
       - id: deploy

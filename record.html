@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track record - Gap Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eef5fb);--soft:light-dark(#50627a,#a3b6ca);--line:light-dark(#d5e0ea,#24374e);--band:light-dark(#4fb3e8,#12395a);--gap:#ff7a1a;--gapink:light-dark(#a84300,#ff9a4d);--fee:light-dark(#ffc79c,#7d4a22);--over:light-dark(#b4c4d4,#40566f);--open:light-dark(#f1f7fc,#10213a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:auto;padding-inline:20px}
+h1,h2,.big{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:26px}p{margin:0;max-width:68ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--gap);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+header{background:var(--band)}header .wrap{padding-block:22px 34px}
+.top{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;margin-bottom:34px}
+.top h1{font-size:22px}.top nav{display:flex;gap:18px;font-size:15px}.top nav a{padding:6px 0}.top nav [aria-current]{font-weight:600;text-decoration:none}
+.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.lead .big{font-size:clamp(30px,4.6vw,50px)}
+dl{margin:0;display:grid;gap:9px;font-size:15px}dl div{display:flex;justify-content:space-between;gap:16px}
+dt,dd{margin:0}dd{font-weight:600;white-space:nowrap}
+dl .total{font-size:18px;padding-top:10px;border-top:2px solid currentColor;font-weight:600}
+main{padding-block:40px 56px}main h2{margin:0 0 6px}main section+section{margin-top:48px}
+.note{color:var(--soft);font-size:15px;margin-bottom:16px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-weight:400;font-size:13px;color:var(--soft);text-align:right;padding:0 0 8px 18px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+td{text-align:right;padding:12px 0 12px 18px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td b{display:block;font-size:17px;font-weight:600}td small{font-size:14px;color:var(--soft)}
+.stars{display:block;width:118px;height:20px}.stars path{fill:none;stroke:var(--soft);stroke-width:1.3;stroke-linejoin:round}.stars .on{fill:var(--gap);stroke:var(--gap)}
+.how{background:var(--open)}.how .wrap{padding-block:44px 52px}.how p{margin-top:12px;font-size:15px}.how .small{margin-top:28px;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.top{margin-bottom:24px}
+#levels{font-size:14px}#levels .stars{width:78px;height:14px}#levels th,#levels td{padding-left:8px;white-space:normal}#levels th:first-child,#levels td:first-child{padding-left:0}
+#list thead{display:none}#list tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+#list td{border:0;padding:0;text-align:left;white-space:normal}#list td:first-child{grid-column:1/-1}#list td[data-n]::before{content:attr(data-n);display:block;font-size:13px;color:var(--soft)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>Gap Board</h1><nav aria-label="Pages"><a href="index.html">Board</a><a href="record.html" aria-current="page">Track record</a></nav></div>
+  <div class="lead"><p class="big" id="headline" role="status">Loading the record</p><dl class="num" id="totals"></dl></div>
+</div></header>
+<main class="wrap" id="main" hidden>
+  <section><h2>Do more stars do better?</h2><p class="note" id="enough"></p><div class="scroll"><table class="num" id="levels"></table></div></section>
+  <section><h2>Every flagged gap</h2><p class="note">Newest game first. Prices are from the moment the gap was first flagged.</p><table class="num" id="list"></table></section>
+</main>
+<section class="how"><div class="wrap">
+  <h2>How this is counted</h2>
+  <p>A gap goes on this list the first time an update gives it a star, and it stays on the list whatever happens next. The price, fair price and stars are saved then and never changed. Gaps that appear between updates are missed.</p>
+  <p>Returns assume the same amount was bet on every flagged gap at the saved price, after Polymarket's fee. Results come from how Polymarket settled each game. A tied game pays half.</p>
+  <p>"Wins Vegas odds expected" adds up the fair chances. Three teams with a 50% chance each count as 1.5 expected wins. If the flagged gaps are real, actual wins should land near that number over many games.</p>
+  <p class="small">A portfolio project about comparing prices across two markets. It places no bets and is not betting advice. If gambling stops being fun, call 1-800-GAMBLER in the US.</p>
+</div></section>
+<script type="module">
+import { summarize, profit } from './js/record.js';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const cents = (n) => (n * 100).toFixed(1).replace('.0', '') + '¢';
+const pct = (n) => (n == null ? 'None yet' : (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n * 100).toFixed(1) + '%');
+const when = (t) => new Date(t).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const STAR = 'M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z';
+const stars = (n) => `<svg class="stars" viewBox="0 0 118 20" role="img" aria-label="${n} out of 5 stars">${[0, 1, 2, 3, 4].map((i) => `<path class="${i < n ? 'on' : ''}" d="${STAR}" transform="translate(${i * 24})"/>`).join('')}</svg>`;
+const line = (a, b, c = '') => `<div class="${c}"><dt>${a}</dt><dd>${b}</dd></div>`;
+const result = (x) => (x.paid == null ? (Date.parse(x.start) > Date.now() ? 'Not played yet' : 'Waiting for result') : x.paid === 1 ? 'Won' : x.paid === 0 ? 'Lost' : 'Tied');
+const ENOUGH = 100;
+
+function draw(log) {
+  const t = summarize(log);
+  $('#headline').textContent = t.done ? `${t.won} of ${t.done} flagged ${t.done === 1 ? 'team' : 'teams'} won.`
+    : t.flagged ? 'No flagged game has a result yet.' : 'No gap has earned a star yet.';
+  $('#totals').innerHTML = line('Gaps flagged', t.flagged) + line('Games finished', t.done)
+    + (t.done ? line('Won, lost' + (t.tied ? ', tied' : ''), [t.won, t.lost, ...(t.tied ? [t.tied] : [])].join('–')) + line('Wins Vegas odds expected', t.expected.toFixed(1)) : '')
+    + (t.seenAgain ? line('Vegas later moved toward the pick', `${t.movedToward} of ${t.seenAgain}`) : '')
+    + (t.done ? line('Average return per bet', pct(t.average), 'total') : '');
+  $('#main').hidden = false;
+  $('#enough').textContent = !t.flagged ? 'This page fills in by itself. The board checks for new gaps seven times a day and adds the result after each game.'
+    : t.done < ENOUGH ? `Only ${t.done} finished ${t.done === 1 ? 'game' : 'games'} so far. That is too few to tell skill from luck, so treat these numbers as a start.`
+      : 'Compare actual wins with expected wins in each row. Rows with few games can still be luck.';
+  $('#levels').innerHTML = '<thead><tr><th>Stars</th><th>Finished</th><th>Won</th><th>Expected wins</th><th>Average return</th></tr></thead><tbody>'
+    + [5, 4, 3, 2, 1].map((n) => { const s = summarize(log.filter((x) => x.stars === n));
+      return `<tr><td>${stars(n)}</td><td>${s.done}</td><td>${s.won}</td><td>${s.expected.toFixed(1)}</td><td>${pct(s.average)}</td></tr>`; }).join('') + '</tbody>';
+  $('#list').innerHTML = log.length ? '<thead><tr><th>Team flagged to win</th><th>Confidence</th><th>Polymarket</th><th>Fair Vegas</th><th>Last Vegas</th><th>Result</th></tr></thead><tbody>'
+    + [...log].sort((a, b) => Date.parse(b.start) - Date.parse(a.start)).map((x) => `<tr><td><b>${esc(x.team)}</b><small>${x.opponent ? `vs. ${esc(x.opponent)}, ` : ''}${when(x.start)}</small></td><td data-n="Confidence">${stars(x.stars)}</td>
+      <td data-n="Polymarket">${cents(x.price)}</td><td data-n="Fair Vegas">${cents(x.fair)}</td><td data-n="Last Vegas">${cents(x.lastFair)}</td><td data-n="Result"><b>${result(x)}</b>${x.paid == null ? '' : `<small>${pct(profit(x))}</small>`}</td></tr>`).join('') + '</tbody>'
+    : '<tbody><tr><td>Nothing here yet.</td></tr></tbody>';
+}
+try {
+  const r = await fetch('data/log.json', { cache: 'no-cache' });
+  if (!r.ok) throw new Error(r.status);
+  draw(await r.json());
+} catch { $('#headline').textContent = 'The record did not load. Refresh the page.'; }
+</script>
+</body>
+</html>

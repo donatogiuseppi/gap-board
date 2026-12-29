@@ -1,6 +1,6 @@
 # Gap Board
 
-Compares Polymarket prices with fair Vegas odds for NFL and NBA games, and ranks the gaps that are left after fees.
+Compares Polymarket prices with fair Vegas odds for NFL and NBA games, and rates the gaps that are left after fees. Games are listed by start time.
 
 ## Set it up (about 20 minutes, free, no coding)
 
@@ -29,6 +29,10 @@ A gap gets one star for passing every rule, then one each for: a return of 3% or
 
 All the cutoffs are at the top of `js/math.js`.
 
+## Track record
+
+The first time a gap earns a star, the updater saves its price, fair price and star count to `data/log.json`. Those never change afterward. Once Polymarket settles the game, the next update fills in who won. `record.html` adds it all up as if the same amount had been bet on each one. Checking results uses no odds credits.
+
 ## Limits worth knowing
 
 - It treats the sportsbook middle number as the truth. It isn't always.
@@ -45,5 +49,7 @@ All the cutoffs are at the top of `js/math.js`.
 | `js/match.js` | Finds the same game on both sites |
 | `scripts/update.js` | Gets new odds |
 | `scripts/sample.js` | Makes the sample board |
-| `data/log.json` | Every gap it has flagged, saved for a future track record page |
+| `data/log.json` | Every gap it has flagged, and how it turned out |
+| `record.html` | The track record page |
+| `js/record.js` | Works out how the flagged gaps did |
 | `test/` | Checks on the math, run before every update |

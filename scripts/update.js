@@ -2,6 +2,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { readBook } from '../js/math.js';
 import { findMarket, buildGame, bestSide } from '../js/match.js';
+import { settled } from '../js/record.js';
 
 const KEY = process.env.ODDS_API_KEY;
 if (!KEY) { console.error('ODDS_API_KEY is missing. Add it under Settings > Secrets and variables > Actions.'); process.exit(1); }
@@ -64,14 +65,25 @@ const updated = new Date().toISOString();
 await writeFile('data/board.json', JSON.stringify({ sample: false, updated, games }));
 
 // Keep a record of every flagged gap, and the last Vegas number seen before the
-// game started. This is what a track record page can be built from later.
+// game started. The track record page reads this.
 let log = [];
 try { log = JSON.parse(await readFile('data/log.json', 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
 for (const g of games) {
-  for (const old of log) if (old.game === g.id) { const s = g.sides.find((x) => x.team === old.team); if (s) { old.lastFair = s.fair; old.lastSeen = updated; } }
+  for (const old of log) if (old.game === g.id) { const s = g.sides.find((x) => x.team === old.team); if (s) { old.lastFair = s.fair; old.lastSeen = updated; old.start = g.start; old.token ??= s.token; old.feeRate ??= s.feeRate; } }
   const b = bestSide(g);
   if (b.status === 'good' && !log.some((x) => x.game === g.id && x.team === b.team))
-    log.push({ game: g.id, sport: g.sport, start: g.start, team: b.team, flagged: updated, price: b.ask, fair: b.fair, stars: b.stars, return: Math.round(b.ret * 1e4) / 1e4, lastFair: b.fair, lastSeen: updated });
+    log.push({ game: g.id, sport: g.sport, start: g.start, team: b.team, opponent: g.sides.find((s) => s.team !== b.team).team, token: b.token, feeRate: b.feeRate, flagged: updated, price: b.ask, fair: b.fair, stars: b.stars, return: Math.round(b.ret * 1e4) / 1e4, lastFair: b.fair, lastSeen: updated });
+}
+
+// Fill in who won. This uses Polymarket's own result, so it costs no odds credits.
+// A game that can't be checked now is tried again at the next update.
+for (const x of log) {
+  if (x.paid != null || !x.token || Date.parse(x.start) > now) continue;
+  try {
+    const { data } = await get(`https://gamma-api.polymarket.com/markets?closed=true&clob_token_ids=${x.token}`, 'Polymarket results');
+    const paid = settled(data[0], x.token);
+    if (paid != null) x.paid = paid;
+  } catch (e) { console.warn(`${x.team}: ${e.message}`); }
 }
 await writeFile('data/log.json', JSON.stringify(log, null, 1));
 
