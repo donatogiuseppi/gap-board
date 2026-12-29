@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gap Board</title>
-<meta name="claude:search" content="A board comparing Polymarket prices with fair sportsbook odds for NFL and NBA games. Each row shows how far apart the two are, what is left after the fee, and a confidence rating out of five stars. People filter by sport and open a game to see the math. Sky blue band on top, orange bars for gaps. Also called an odds comparison tool or value bet finder.">
+<meta name="claude:search" content="A board comparing Polymarket prices with fair sportsbook odds for NFL and NBA games. Each row shows how far apart the two are, what is left after the fee, and a confidence rating out of five stars. People filter by sport and open a game to see the math. Dark navy page with a deep blue band on top, orange bars for gaps. Also called an odds comparison tool or value bet finder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eef5fb);--soft:light-dark(#50627a,#a3b6ca);--line:light-dark(#d5e0ea,#24374e);--band:light-dark(#4fb3e8,#12395a);--gap:#ff7a1a;--gapink:light-dark(#a84300,#ff9a4d);--fee:light-dark(#ffc79c,#7d4a22);--over:light-dark(#b4c4d4,#40566f);--open:light-dark(#f1f7fc,#10213a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0b1726;--ink:#eef5fb;--soft:#a3b6ca;--line:#24374e;--band:#12395a;--gap:#ff7a1a;--gapink:#ff9a4d;--fee:#7d4a22;--over:#40566f;--open:#10213a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1120px;margin:auto;padding-inline:20px}
@@ -118,7 +117,7 @@ header .stars .on{fill:var(--ink);stroke:var(--ink)}header .stars path{stroke:va
 <section class="how"><div class="wrap">
   <h2>How to read a gap</h2>
   <div class="cols">
-    <div><h3>Fair Vegas price</h3><p>Sportsbook odds include a cut for the house. The board takes that cut out of each sportsbook's odds, then uses the middle number. A fair price of 58¢ means a 58% chance to win.</p><p>On each bar, light orange is the part lost to the fee. Bright orange is what is left.</p></div>
+    <div><h3>Fair Vegas price</h3><p>Sportsbook odds include a cut for the house. The board takes that cut out of each sportsbook's odds, then uses the middle number. A fair price of 58¢ means a 58% chance to win.</p><p>On each bar, dark orange is the part lost to the fee. Bright orange is what is left.</p></div>
     <div><h3>What gets ruled out</h3><p>A gap has to survive Polymarket's fee, have at least $250 for sale near that price, and have sportsbooks that agree with each other. Very large gaps are marked for checking, since they often mean injury news.</p></div>
     <div><h3>What the stars mean</h3><p>A gap earns one star for passing every rule, then one each for a bigger return, beating every sportsbook, plenty for sale, and a game within 24 hours. Open any game to see which it earned.</p></div>
     <div><h3>What it can't tell you</h3><p>Stars rate how solid a gap looks, not the chance of winning. Five stars can still lose. The board assumes Vegas is right, and Vegas can be wrong. A 5% return is an average over many bets. Any single bet can lose the full amount.</p></div>
