@@ -47,7 +47,7 @@
   "stars": 3,
   "return": 0.0715,
   "lastFair": 0.17945,
-  "lastSeen": "2026-12-30T22:44:15.794Z"
+  "lastSeen": "2026-12-30T23:40:30.576Z"
  },
  {
   "game": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
@@ -63,6 +63,22 @@
   "stars": 5,
   "return": 0.0397,
   "lastFair": 0.17972,
-  "lastSeen": "2026-12-30T22:44:15.794Z"
+  "lastSeen": "2026-12-30T23:40:30.576Z"
+ },
+ {
+  "game": "9a72878e17a23550f37b45ef493181a6",
+  "sport": "nba",
+  "start": "2026-12-31T00:10:00Z",
+  "team": "New Orleans Pelicans",
+  "opponent": "Detroit Pistons",
+  "token": "490163110038834995117779853655465331583507039262573934088397477506495545344",
+  "feeRate": 0.05,
+  "flagged": "2026-12-30T23:40:30.576Z",
+  "price": 0.21,
+  "fair": 0.22383,
+  "stars": 3,
+  "return": 0.0254,
+  "lastFair": 0.22383,
+  "lastSeen": "2026-12-30T23:40:30.576Z"
  }
 ]
