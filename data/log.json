@@ -13,7 +13,8 @@
   "stars": 4,
   "return": 0.0428,
   "lastFair": 0.17313,
-  "lastSeen": "2026-12-29T23:41:05.473Z"
+  "lastSeen": "2026-12-29T23:41:05.473Z",
+  "paid": 0
  },
  {
   "game": "c8bd3a929fd86a39fe412323fdc811af",
@@ -29,6 +30,39 @@
   "stars": 3,
   "return": 0.0246,
   "lastFair": 0.25197,
-  "lastSeen": "2026-12-30T02:02:10.159Z"
+  "lastSeen": "2026-12-30T02:02:10.159Z",
+  "paid": 0
+ },
+ {
+  "game": "be268ce293cf4fad1c0c867a3ca4c257",
+  "sport": "nfl",
+  "start": "2027-01-01T01:16:00Z",
+  "team": "Baltimore Ravens",
+  "opponent": "Cincinnati Bengals",
+  "token": "642444766772106838207450338882128378839939441617103581085086801194490265600",
+  "feeRate": 0.05,
+  "flagged": "2026-12-30T14:55:52.134Z",
+  "price": 0.17,
+  "fair": 0.18971,
+  "stars": 3,
+  "return": 0.0715,
+  "lastFair": 0.18971,
+  "lastSeen": "2026-12-30T14:55:52.134Z"
+ },
+ {
+  "game": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
+  "sport": "nba",
+  "start": "2026-12-31T01:10:00Z",
+  "team": "Chicago Bulls",
+  "opponent": "Boston Celtics",
+  "token": "625362002441050947179831326417421761904507197655422203422197405580162760705",
+  "feeRate": 0.05,
+  "flagged": "2026-12-30T14:55:52.134Z",
+  "price": 0.17,
+  "fair": 0.18409,
+  "stars": 5,
+  "return": 0.0397,
+  "lastFair": 0.18409,
+  "lastSeen": "2026-12-30T14:55:52.134Z"
  }
 ]
