@@ -46,8 +46,8 @@
   "fair": 0.18971,
   "stars": 3,
   "return": 0.0715,
-  "lastFair": 0.17945,
-  "lastSeen": "2026-12-31T02:00:15.724Z"
+  "lastFair": 0.17808,
+  "lastSeen": "2026-12-31T14:55:38.060Z"
  },
  {
   "game": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
@@ -63,7 +63,8 @@
   "stars": 5,
   "return": 0.0397,
   "lastFair": 0.17972,
-  "lastSeen": "2026-12-30T23:40:30.576Z"
+  "lastSeen": "2026-12-30T23:40:30.576Z",
+  "paid": 0
  },
  {
   "game": "9a72878e17a23550f37b45ef493181a6",
@@ -79,7 +80,8 @@
   "stars": 3,
   "return": 0.0254,
   "lastFair": 0.22383,
-  "lastSeen": "2026-12-30T23:40:30.576Z"
+  "lastSeen": "2026-12-30T23:40:30.576Z",
+  "paid": 0
  },
  {
   "game": "387a0bb14c3c956ac5d8064d804c8442",
@@ -94,7 +96,55 @@
   "fair": 0.2471,
   "stars": 3,
   "return": 0.0345,
-  "lastFair": 0.2471,
-  "lastSeen": "2026-12-31T02:00:15.724Z"
+  "lastFair": 0.24758,
+  "lastSeen": "2026-12-31T14:55:38.060Z"
+ },
+ {
+  "game": "1cb16ad5e5d0dd34d9655220b5be52a7",
+  "sport": "nba",
+  "start": "2026-12-31T20:10:00Z",
+  "team": "Milwaukee Bucks",
+  "opponent": "Atlanta Hawks",
+  "token": "661109408609584950951575352615713821713903135757356545210404929199130279936",
+  "feeRate": 0.05,
+  "flagged": "2026-12-31T14:55:38.060Z",
+  "price": 0.2,
+  "fair": 0.21354,
+  "stars": 3,
+  "return": 0.0266,
+  "lastFair": 0.21354,
+  "lastSeen": "2026-12-31T14:55:38.060Z"
+ },
+ {
+  "game": "66abf40b523ff6a4121e1f6b3576635e",
+  "sport": "nba",
+  "start": "2026-12-31T20:10:00Z",
+  "team": "Los Angeles Clippers",
+  "opponent": "Cleveland Cavaliers",
+  "token": "473759500473455369574090573557486328508256363988898293020138271250438946816",
+  "feeRate": 0.05,
+  "flagged": "2026-12-31T14:55:38.060Z",
+  "price": 0.18,
+  "fair": 0.19381,
+  "stars": 4,
+  "return": 0.0343,
+  "lastFair": 0.19381,
+  "lastSeen": "2026-12-31T14:55:38.060Z"
+ },
+ {
+  "game": "676fea61db81a60da331758e3f6c434b",
+  "sport": "nba",
+  "start": "2027-01-01T01:10:00Z",
+  "team": "New Orleans Pelicans",
+  "opponent": "Los Angeles Lakers",
+  "token": "597283127676102135822979652346144811255963968256781108550666726122643783681",
+  "feeRate": 0.05,
+  "flagged": "2026-12-31T14:55:38.060Z",
+  "price": 0.15,
+  "fair": 0.16643,
+  "stars": 4,
+  "return": 0.0643,
+  "lastFair": 0.16643,
+  "lastSeen": "2026-12-31T14:55:38.060Z"
  }
 ]
