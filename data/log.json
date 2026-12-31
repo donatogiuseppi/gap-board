@@ -46,8 +46,8 @@
   "fair": 0.18971,
   "stars": 3,
   "return": 0.0715,
-  "lastFair": 0.17568,
-  "lastSeen": "2026-12-31T22:42:06.127Z"
+  "lastFair": 0.17541,
+  "lastSeen": "2026-12-31T23:39:20.390Z"
  },
  {
   "game": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
@@ -131,7 +131,8 @@
   "stars": 4,
   "return": 0.0343,
   "lastFair": 0.1879,
-  "lastSeen": "2026-12-31T17:49:06.065Z"
+  "lastSeen": "2026-12-31T17:49:06.065Z",
+  "paid": 0
  },
  {
   "game": "676fea61db81a60da331758e3f6c434b",
@@ -146,8 +147,8 @@
   "fair": 0.16643,
   "stars": 4,
   "return": 0.0643,
-  "lastFair": 0.18495,
-  "lastSeen": "2026-12-31T22:42:06.127Z"
+  "lastFair": 0.19408,
+  "lastSeen": "2026-12-31T23:39:20.390Z"
  },
  {
   "game": "08abdb683fcb6d77f66baed136f47283",
@@ -162,7 +163,7 @@
   "fair": 0.32037,
   "stars": 3,
   "return": 0.0318,
-  "lastFair": 0.32037,
-  "lastSeen": "2026-12-31T22:42:06.127Z"
+  "lastFair": 0.32184,
+  "lastSeen": "2026-12-31T23:39:20.390Z"
  }
 ]
