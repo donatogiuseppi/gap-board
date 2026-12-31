@@ -46,8 +46,8 @@
   "fair": 0.18971,
   "stars": 3,
   "return": 0.0715,
-  "lastFair": 0.17541,
-  "lastSeen": "2026-12-31T20:44:05.245Z"
+  "lastFair": 0.17568,
+  "lastSeen": "2026-12-31T22:42:06.127Z"
  },
  {
   "game": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
@@ -97,7 +97,8 @@
   "stars": 3,
   "return": 0.0345,
   "lastFair": 0.24184,
-  "lastSeen": "2026-12-31T17:49:06.065Z"
+  "lastSeen": "2026-12-31T17:49:06.065Z",
+  "paid": 0
  },
  {
   "game": "1cb16ad5e5d0dd34d9655220b5be52a7",
@@ -113,7 +114,8 @@
   "stars": 3,
   "return": 0.0266,
   "lastFair": 0.20826,
-  "lastSeen": "2026-12-31T17:49:06.065Z"
+  "lastSeen": "2026-12-31T17:49:06.065Z",
+  "paid": 0
  },
  {
   "game": "66abf40b523ff6a4121e1f6b3576635e",
@@ -144,7 +146,23 @@
   "fair": 0.16643,
   "stars": 4,
   "return": 0.0643,
-  "lastFair": 0.18466,
-  "lastSeen": "2026-12-31T20:44:05.245Z"
+  "lastFair": 0.18495,
+  "lastSeen": "2026-12-31T22:42:06.127Z"
+ },
+ {
+  "game": "08abdb683fcb6d77f66baed136f47283",
+  "sport": "nfl",
+  "start": "2027-01-03T21:06:00Z",
+  "team": "Arizona Cardinals",
+  "opponent": "Las Vegas Raiders",
+  "token": "879080809813956830077814675181586546995667853817915423672238090419590660097",
+  "feeRate": 0.05,
+  "flagged": "2026-12-31T22:42:06.127Z",
+  "price": 0.3,
+  "fair": 0.32037,
+  "stars": 3,
+  "return": 0.0318,
+  "lastFair": 0.32037,
+  "lastSeen": "2026-12-31T22:42:06.127Z"
  }
 ]
