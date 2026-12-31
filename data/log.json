@@ -47,7 +47,7 @@
   "stars": 3,
   "return": 0.0715,
   "lastFair": 0.17945,
-  "lastSeen": "2026-12-30T23:40:30.576Z"
+  "lastSeen": "2026-12-31T02:00:15.724Z"
  },
  {
   "game": "79a6bc9f88e9fe5c3bd2da5b741ff0b6",
@@ -80,5 +80,21 @@
   "return": 0.0254,
   "lastFair": 0.22383,
   "lastSeen": "2026-12-30T23:40:30.576Z"
+ },
+ {
+  "game": "387a0bb14c3c956ac5d8064d804c8442",
+  "sport": "nba",
+  "start": "2026-12-31T18:10:00Z",
+  "team": "Charlotte Hornets",
+  "opponent": "San Antonio Spurs",
+  "token": "711805341140927561944764806136089679437989350488922264641086866326393192449",
+  "feeRate": 0.05,
+  "flagged": "2026-12-31T02:00:15.724Z",
+  "price": 0.23,
+  "fair": 0.2471,
+  "stars": 3,
+  "return": 0.0345,
+  "lastFair": 0.2471,
+  "lastSeen": "2026-12-31T02:00:15.724Z"
  }
 ]
