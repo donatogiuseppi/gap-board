@@ -166,7 +166,7 @@
   "stars": 3,
   "return": 0.0318,
   "lastFair": 0.32273,
-  "lastSeen": "2027-01-01T17:39:16.308Z"
+  "lastSeen": "2027-01-01T20:42:40.185Z"
  },
  {
   "game": "1ab2241c43e97bc22420e000a1521e9e",
@@ -181,8 +181,8 @@
   "fair": 0.29173,
   "stars": 2,
   "return": 0.0424,
-  "lastFair": 0.2471,
-  "lastSeen": "2027-01-01T17:39:16.308Z"
+  "lastFair": 0.28151,
+  "lastSeen": "2027-01-01T20:42:40.185Z"
  },
  {
   "game": "6aaf2faa33b42f9639075b084d480ddb",
@@ -197,7 +197,39 @@
   "fair": 0.15966,
   "stars": 3,
   "return": 0.021,
-  "lastFair": 0.18711,
-  "lastSeen": "2027-01-01T17:39:16.308Z"
+  "lastFair": 0.18351,
+  "lastSeen": "2027-01-01T20:42:40.185Z"
+ },
+ {
+  "game": "67d842cb73300ef923959105698b63bb",
+  "sport": "nfl",
+  "start": "2027-01-03T01:01:00Z",
+  "team": "Los Angeles Chargers",
+  "opponent": "Kansas City Chiefs",
+  "token": "874926893976781328418621836212100159610858555965720377965817520417780269057",
+  "feeRate": 0.05,
+  "flagged": "2027-01-01T20:42:40.185Z",
+  "price": 0.22,
+  "fair": 0.24099,
+  "stars": 4,
+  "return": 0.0543,
+  "lastFair": 0.24099,
+  "lastSeen": "2027-01-01T20:42:40.185Z"
+ },
+ {
+  "game": "8e77ce35933c6111ecd32e5cfd7bf93f",
+  "sport": "nba",
+  "start": "2027-01-02T01:10:00Z",
+  "team": "Milwaukee Bucks",
+  "opponent": "Philadelphia 76ers",
+  "token": "861656949520967906491850752497754856058625985926018005794536651347780960257",
+  "feeRate": 0.05,
+  "flagged": "2027-01-01T20:42:40.185Z",
+  "price": 0.17,
+  "fair": 0.18409,
+  "stars": 4,
+  "return": 0.0397,
+  "lastFair": 0.18409,
+  "lastSeen": "2027-01-01T20:42:40.185Z"
  }
 ]
