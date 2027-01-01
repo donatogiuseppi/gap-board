@@ -166,7 +166,7 @@
   "stars": 3,
   "return": 0.0318,
   "lastFair": 0.32273,
-  "lastSeen": "2027-01-01T14:52:45.439Z"
+  "lastSeen": "2027-01-01T16:48:55.922Z"
  },
  {
   "game": "1ab2241c43e97bc22420e000a1521e9e",
@@ -182,6 +182,22 @@
   "stars": 2,
   "return": 0.0424,
   "lastFair": 0.25197,
-  "lastSeen": "2027-01-01T14:52:45.439Z"
+  "lastSeen": "2027-01-01T16:48:55.922Z"
+ },
+ {
+  "game": "6aaf2faa33b42f9639075b084d480ddb",
+  "sport": "nba",
+  "start": "2027-01-01T22:10:00Z",
+  "team": "Washington Wizards",
+  "opponent": "San Antonio Spurs",
+  "token": "552452972159332084708471725268734395856896975990877446482473438993090347009",
+  "feeRate": 0.05,
+  "flagged": "2027-01-01T16:48:55.922Z",
+  "price": 0.15,
+  "fair": 0.15966,
+  "stars": 3,
+  "return": 0.021,
+  "lastFair": 0.15966,
+  "lastSeen": "2027-01-01T16:48:55.922Z"
  }
 ]
